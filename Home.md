@@ -2,6 +2,7 @@ Como montar seu bolaoito:
 
 # No seu Intel Edison
 * Instale e conecte seu Intel Edison
+
   Guia [Intel Edison Getting Started](https://software.intel.com/en-us/iot/library/edison-getting-started)
 * Conecte o Arduino Breakout Board, Grove Kit e componentes:
   * Touch Sensor na porta D2 do Grove Kit
@@ -117,4 +118,4 @@ npm install .
 * Execute o codigo
 ```
 npm run-script bolaoito
-```
+``
