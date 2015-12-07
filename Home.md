@@ -1,5 +1,6 @@
 Como montar seu bolaoito:
 
+# No seu Intel Edison
 # Prepare o Intel Edison:
 * Instale o Intel Edison
 * Conecte o Edison no wi-fi
@@ -9,7 +10,8 @@ Como montar seu bolaoito:
   * Touch Sensor
   2. LCD
 
-# No seu computador
+# No seu Desktop
+
 * Clone este Repositorio
 ```
 git clone https://github.com/jfaerman/bolaoito/
