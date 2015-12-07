@@ -50,6 +50,56 @@ aws iot attach-principal-policy \
   --principal "$certARN" \
   --policy-name "$policyName"
 ```
+
+# AWS Lambda
+1. Compacte o javascript da função
+1. Crie a 'role' da função
+
+```
+roleName="mkfortune_role"
+
+roleARN =$(aws iam create-role \
+  --role-name  $roleName \
+  --assume-role-policy-document file://mkfortune_role.trust.json
+  --query='Role.Arn' \
+  --output=text)
+
+aws iam put-role-policy \
+  --role-name $roleName \
+  --policy-name mkfortune_policy \
+  --policy-document file://mkfortune_role.policy.json
+
+```
+1. Crie a funcao do Lambda
+```
+iotEndpoint=$(aws iot describe-endpoint \
+  --query="endpointAddress" \
+  --output=text \
+)
+
+sed -e "s/\$iotEndpoint/$iotEndpoint/" mkfortune.js.orig > mkfortune.js
+
+zip mkfortune.zip mkfortune.js
+
+lambdaARN=$(aws lambda create-function \
+  --function-name mkfortune \
+  --runtime nodejs \
+  --zip-file fileb://mkfortune.zip \
+  --handler mkfortune.handler \
+  --role $roleARN \
+  --query="FunctionArn" \
+  --output=text)
+echo $lambdaARN
+```
+
+1. Crie a 'rule'
+```
+iot_rule=$(sed -e "s/\$lambdaARN/$lambdaARN/" iot_rule.json)
+aws iot create-topic-rule \
+  --rule-name "mkfortune_rule" \
+  --topic-rule-payload $iot_rule 
+```
+
 #
 1. Copie o código, chaves e certificado para o Edison
 ```
