@@ -1,26 +1,26 @@
 Como montar seu bolaoito:
 
 # Prepare o Intel Edison:
-*Instale o Intel Edison
-*Conecte o Edison no wi-fi
-*Conecte o Arduino Breakout Board 
-*Conecte o Grove Kit
-*Conecte os componentes:
-  *Touch Sensor
+* Instale o Intel Edison
+* Conecte o Edison no wi-fi
+* Conecte o Arduino Breakout Board 
+* Conecte o Grove Kit
+* Conecte os componentes:
+  * Touch Sensor
   2. LCD
 
 # No seu computador
-*Clone este Repositorio
+* Clone este Repositorio
 ```
 git clone https://github.com/jfaerman/bolaoito/
 cd bolaoito
 ```
 # AWS CLI
-*Instale o AWS CLI
-*Configure suas credenciais da AWS
+* Instale o AWS CLI
+* Configure suas credenciais da AWS
 
 # AWS IoT
-*Crie um 'certificate' do seu dispositivo e capture o ARN gerado
+* Crie um 'certificate' do seu dispositivo e capture o ARN gerado
 ```
 certARN=$(aws iot create-keys-and-certificate \
    --set-as-active \
@@ -31,12 +31,12 @@ certARN=$(aws iot create-keys-and-certificate \
   --output=text)
 echo $certARN
 ```
-*Crie uma 'thing' chamada 'bolaoito'
+* Crie uma 'thing' chamada 'bolaoito'
 ```
 aws iot create-thing \
   --thing-name bolaoito
 ```
-*Crie uma 'policy' chamada 'AllIoT' que autorize todas chamadas do AWS IoT
+* Crie uma 'policy' chamada 'AllIoT' que autorize todas chamadas do AWS IoT
 ```
 policyName='AllIot'
 aws iot create-policy \
@@ -44,7 +44,7 @@ aws iot create-policy \
   --policy-document file://all_iot.policy.json
 
 ```
-*Associe sua 'policy' com seu 'certificate'
+* Associe sua 'policy' com seu 'certificate'
 ```
 aws iot attach-principal-policy \
   --principal "$certARN" \
@@ -52,8 +52,8 @@ aws iot attach-principal-policy \
 ```
 
 # AWS Lambda
-*Compacte o javascript da função
-*Crie a 'role' da função
+* Compacte o javascript da função
+* Crie a 'role' da função
 
 ```
 roleName="mkfortune_role"
@@ -70,7 +70,7 @@ aws iam put-role-policy \
   --policy-document file://mkfortune_role.policy.json
 
 ```
-*Crie a funcao do Lambda
+* Crie a funcao do Lambda
 ```
 iotEndpoint=$(aws iot describe-endpoint \
   --query="endpointAddress" \
@@ -92,7 +92,7 @@ lambdaARN=$(aws lambda create-function \
 echo $lambdaARN
 ```
 
-*Crie a 'rule'
+* Crie a 'rule'
 ```
 iot_rule=$(sed -e "s/\$lambdaARN/$lambdaARN/" iot_rule.json)
 aws iot create-topic-rule \
@@ -101,17 +101,17 @@ aws iot create-topic-rule \
 ```
 
 #
-*Copie o código, chaves e certificado para o Edison
+* Copie o código, chaves e certificado para o Edison
 ```
 scp -r . root@192.168.1.107:/home/root/bolaoito
 ```
-*Acesse seu Edison
+* Acesse seu Edison
 ```
 ssh root@192.168.1.107
 ```
-*Instale as bibliotecas do NPM
+* Instale as bibliotecas do NPM
 ```
 cd /home/root/bolaoito
 npm install .
 ```
-*Execute o codigo
+* Execute o codigo
