@@ -1,15 +1,12 @@
 Como montar seu bolaoito:
 
 # No seu Intel Edison
-# Prepare o Intel Edison:
-* Instale o Intel Edison
-* Conecte o Edison no wi-fi
-* Conecte o Arduino Breakout Board 
-* Conecte o Grove Kit
-* Conecte os componentes:
-  * Touch Sensor
-  2. LCD
-
+* Instale e conecte seu Intel Edison
+  Guia [Intel Edison Getting Started](https://software.intel.com/en-us/iot/library/edison-getting-started)
+* Conecte o Arduino Breakout Board, Grove Kit e componentes:
+  * Touch Sensor na porta D2 do Grove Kit
+  * LCD em qualquer porta I2C
+  
 # No seu Desktop
 
 * Clone este Repositorio
@@ -17,11 +14,12 @@ Como montar seu bolaoito:
 git clone https://github.com/jfaerman/bolaoito/
 cd bolaoito
 ```
-# AWS CLI
+
+## AWS CLI
 * Instale o AWS CLI
 * Configure suas credenciais da AWS
 
-# AWS IoT
+## AWS IoT
 * Crie um 'certificate' do seu dispositivo e capture o ARN gerado
 ```
 certARN=$(aws iot create-keys-and-certificate \
@@ -53,7 +51,7 @@ aws iot attach-principal-policy \
   --policy-name "$policyName"
 ```
 
-# AWS Lambda
+## AWS Lambda
 * Compacte o javascript da função
 * Crie a 'role' da função
 
@@ -117,3 +115,6 @@ cd /home/root/bolaoito
 npm install .
 ```
 * Execute o codigo
+```
+npm run-script bolaoito
+```
